@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuoteScope Studio</title>
+    <meta
+      name="description"
+      content="QuoteScope Studio is a fast freelance pricing and deposit split tool for agencies, operators, and solo specialists who want a sharper quote before the sales call drifts."
+    />
+    <meta name="theme-color" content="#f6efe2" />
+    <meta property="og:title" content="QuoteScope Studio" />
+    <meta
+      property="og:description"
+      content="Price the sprint, split the deposit, and generate a cleaner proposal block in one pass."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow-left"></div>
+    <div class="page-glow page-glow-right"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <span class="brand-mark">QS</span>
+        <span class="brand-copy">
+          <strong>QuoteScope Studio</strong>
+          <small>Freelance Pricing Tool</small>
+        </span>
+      </a>
+      <nav class="topnav">
+        <a href="#tool">Tool</a>
+        <a href="#presets">Presets</a>
+        <a href="#crypto">Crypto Checkout</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Small tool service 01</p>
+          <h1>Price the sprint before the call turns into custom chaos.</h1>
+          <p class="lead">
+            QuoteScope Studio gives freelancers, boutique agencies, and async
+            operators a faster way to set an anchor price, split a sensible
+            deposit, and walk into a proposal with sharper language.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#tool">Open The Calculator</a>
+            <button class="secondary-button" id="surpriseButton" type="button">Load A Sample</button>
+          </div>
+          <ul class="hero-metrics">
+            <li>
+              <strong id="heroAnchor">$1,800</strong>
+              <span>sample anchor quote</span>
+            </li>
+            <li>
+              <strong id="heroDeposit">50 / 30 / 20</strong>
+              <span>deposit split</span>
+            </li>
+            <li>
+              <strong>1</strong>
+              <span>proposal block copied in one click</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="hero-panel">
+          <p class="panel-label">What It Solves</p>
+          <h2>Stop inventing pricing from scratch every time someone says “can you send a quote?”</h2>
+          <div class="panel-grid">
+            <article>
+              <h3>Anchor</h3>
+              <p>Set a number that reflects urgency, complexity, revisions, and add-ons.</p>
+            </article>
+            <article>
+              <h3>Split</h3>
+              <p>Choose a deposit schedule that keeps the project paid before the handoff gets messy.</p>
+            </article>
+            <article>
+              <h3>Pitch</h3>
+              <p>Generate proposal language that sounds priced, scoped, and deliberate.</p>
+            </article>
+            <article>
+              <h3>Charge</h3>
+              <p>Route payment into crypto without bolting on a separate checkout explanation later.</p>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <section class="strip" id="presets">
+        <div class="strip-header">
+          <p class="eyebrow">Preset Offers</p>
+          <h2>Start from the kind of sprint you actually sell.</h2>
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </section>
+
+      <section class="workspace" id="tool">
+        <div class="tool-shell">
+          <form class="controls" id="quoteForm">
+            <div class="controls-header">
+              <p class="eyebrow">Build Your Quote</p>
+              <h2>Dial the scope before you open your proposal doc.</h2>
+            </div>
+
+            <label class="field">
+              <span>Offer preset</span>
+              <select id="preset"></select>
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Client type</span>
+                <select id="clientType">
+                  <option value="solo">Solo operator</option>
+                  <option value="startup">Startup team</option>
+                  <option value="agency">Agency partner</option>
+                  <option value="saas">SaaS team</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Urgency</span>
+                <select id="urgency">
+                  <option value="steady">Flexible timeline</option>
+                  <option value="fast">Fast turnaround</option>
+                  <option value="rush">Rush delivery</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Complexity</span>
+                <select id="complexity">
+                  <option value="standard">Standard</option>
+                  <option value="high">High</option>
+                  <option value="intense">Intense</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Revisions</span>
+                <select id="revisions">
+                  <option value="1">1 round</option>
+                  <option value="2">2 rounds</option>
+                  <option value="3">3 rounds</option>
+                  <option value="4">4 rounds</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Margin target</span>
+              <input id="margin" type="range" min="15" max="60" value="34" />
+              <small><strong id="marginValue">34%</strong> target margin for this sprint.</small>
+            </label>
+
+            <fieldset class="field checklist">
+              <legend>Add-ons</legend>
+              <label><input type="checkbox" value="analytics" /> analytics setup</label>
+              <label><input type="checkbox" value="copy" /> strategic copy pass</label>
+              <label><input type="checkbox" value="handoff" /> Loom handoff pack</label>
+              <label><input type="checkbox" value="training" /> team training call</label>
+            </fieldset>
+
+            <label class="field">
+              <span>Context note</span>
+              <textarea
+                id="context"
+                rows="4"
+                placeholder="Optional: note the bottleneck, sales goal, or risk you want the quote language to stress."
+              ></textarea>
+            </label>
+          </form>
+
+          <section class="output">
+            <div class="output-header">
+              <p class="eyebrow">Live Output</p>
+              <h2>Your quote anchor, payment split, and proposal copy.</h2>
+            </div>
+
+            <div class="price-band">
+              <article>
+                <span>Anchor quote</span>
+                <strong id="anchorPrice">$1,800</strong>
+              </article>
+              <article>
+                <span>Floor</span>
+                <strong id="floorPrice">$1,480</strong>
+              </article>
+              <article>
+                <span>Deposit now</span>
+                <strong id="depositNow">$900</strong>
+              </article>
+            </div>
+
+            <div class="output-grid">
+              <article class="card">
+                <p class="card-label">Payment Split</p>
+                <div class="split-row" id="splitRow"></div>
+              </article>
+
+              <article class="card">
+                <p class="card-label">Why This Price</p>
+                <ul class="bullet-list" id="reasonList"></ul>
+              </article>
+            </div>
+
+            <article class="proposal-card">
+              <div class="proposal-head">
+                <div>
+                  <p class="card-label">Proposal Starter</p>
+                  <h3 id="proposalTitle">Landing Page Sprint for a startup team</h3>
+                </div>
+                <button class="ghost-pill" id="copyProposalButton" type="button">Copy Proposal</button>
+              </div>
+              <pre id="proposalText"></pre>
+            </article>
+
+            <article class="proposal-card payment-card">
+              <div class="proposal-head">
+                <div>
+                  <p class="card-label">Crypto Payment Block</p>
+                  <h3>Charge without inventing the payment note from scratch.</h3>
+                </div>
+                <button class="ghost-pill" id="copyPaymentButton" type="button">Copy Payment</button>
+              </div>
+              <pre id="paymentText"></pre>
+            </article>
+          </section>
+        </div>
+      </section>
+
+      <section class="insight-strip">
+        <article>
+          <p class="eyebrow">Use Case</p>
+          <h2>Fast enough for DMs. Clean enough for proposals.</h2>
+          <p>
+            This tool is built for service sellers who already know how to
+            deliver but lose time in the quote phase. Use it before discovery
+            calls, after warm intros, or when a referral says “what would this cost?”
+          </p>
+        </article>
+        <article>
+          <p class="eyebrow">Monetization Angle</p>
+          <h2>Free calculator, paid calibration.</h2>
+          <p>
+            The public tool earns attention. The paid layer can be custom quote
+            tuning, niche-specific scope packs, or white-label proposal kits.
+          </p>
+        </article>
+      </section>
+
+      <section class="crypto-section" id="crypto">
+        <div class="crypto-copy">
+          <p class="eyebrow">Crypto Checkout</p>
+          <h2>Use this wallet for paid quote calibration or premium scope packs.</h2>
+          <p>
+            If someone wants a tighter niche-specific quote pack, a custom
+            pricing audit, or a done-for-you scope rewrite, route payment here
+            and keep the handoff simple.
+          </p>
+        </div>
+        <div class="crypto-box">
+          <span class="wallet-label">Wallet</span>
+          <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+          <button class="primary-button wide-button" id="copyWalletButton" type="button">Copy Wallet</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>QuoteScope Studio is a lightweight pricing surface for global service sellers.</p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
